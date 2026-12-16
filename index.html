@@ -76,6 +76,8 @@ h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
 .legend .l-bel { background: var(--field); border: 1px dashed var(--muted); }
 .bp { display: inline-block; font-size: 11px; font-weight: 600; color: var(--muted); border: 1px solid var(--muted); border-radius: 999px; padding: 0 6px; white-space: nowrap; }
 .b.off.bel { opacity: .8; border-style: dashed; border-color: var(--muted); }
+.b.na { visibility: hidden; }
+.b.na .pt { display: block; height: 37px; }
 
 /* Ergebnis */
 .result { display: flex; align-items: center; gap: 16px; }
@@ -102,7 +104,8 @@ h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
 .pfs { display: flex; flex-direction: column; gap: 2px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; min-width: 0; }
 .pfs.lkc { background: var(--lk-soft); border-color: var(--lk); }
 .pfs.pfc { background: var(--abi-soft); border-color: var(--abi); }
-.pfs .t { font-size: 11px; font-weight: 600; color: var(--muted); }
+.pfs .t { font-size: 12px; font-weight: 600; color: var(--muted); }
+.pfs .t small { display: block; font-size: 11px; font-weight: 400; }
 .fix { font-weight: 600; font-size: 15px; padding: 7px 0; }
 .fix small { font-weight: 400; font-size: 12px; color: var(--muted); }
 .fsel { font: 600 15px var(--font); color: inherit; background: transparent; border: 0; border-bottom: 1px dashed var(--muted); border-radius: 0; padding: 6px 0; min-height: 36px; width: 100%; min-width: 0; cursor: pointer; }
@@ -146,7 +149,7 @@ h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
 
 .plan { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .plan label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
-.tin { width: 74px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); color: inherit; padding: 6px 8px; font: 500 15px var(--mono); text-align: right; }
+.tin { width: 78px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); color: inherit; padding: 6px 8px; font: 500 16px var(--mono); text-align: right; }
 .goal { margin: 0; font-size: 13px; padding: 8px 10px; border-radius: 8px; background: var(--gk-soft); }
 .hint { margin: 0; color: var(--muted); font-size: 12px; }
 .subh { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
@@ -163,16 +166,40 @@ h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
 .info h3 { margin: 6px 0 2px; font-size: 13px; font-weight: 600; }
 .info ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
 
+/* Mini-Leiste mit der Note, sobald die Ergebniskarte aus dem Bild gescrollt ist */
+.mini { position: fixed; top: 0; left: 0; right: 0; z-index: 5; display: flex; align-items: baseline; gap: 10px; width: 100%; border: 0; border-bottom: 1px solid var(--line); background: var(--surface); color: var(--fg); font: 13px var(--font); text-align: left; cursor: pointer;
+  padding: calc(8px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); box-shadow: 0 2px 8px rgb(0 0 0 / .08); }
+.mini[hidden] { display: none; }
+.mini .ml { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.mini b { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.mini b.fail { color: var(--bad); font-size: 15px; }
+.mini .mp { font: 12px var(--mono); color: var(--muted); }
+.mini .mu { margin-left: auto; color: var(--muted); font-size: 12px; }
+
 @media (max-width: 520px) {
-  .lw { flex-basis: 100%; flex-direction: row; align-items: baseline; gap: 8px; }
+  .card { padding: 12px; }
   .result { gap: 12px; }
   .big { font-size: 44px; }
+  .r { gap: 4px 0; padding-block: 2px; }
+  .lw { flex-basis: 100%; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+  .lt { flex: 0 1 auto; max-width: 100%; flex-wrap: nowrap; }
+  .lab { overflow-wrap: normal; white-space: nowrap; }
+  .lt .fsel { max-width: 100%; }
+  .lt .xin { flex: 1 1 90px; width: auto; max-width: none; }
+  .cap { flex: 1 1 150px; }
+  .boxes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+  .boxes .pt { width: 100%; text-align: center; padding: 9px 0; }
+  .b.na .pt { height: 40px; }
+  .fsel, .lt .fsel, .xin, .lt .xin { font-size: 16px; }
+  .rm { width: 36px; height: 36px; }
   .exgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ex .pt { text-align: center; }
+  .scen { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
 </style>
 
-<style>body{margin:0}</style>
+<style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
 <body>
 <main class="wrap">
@@ -191,10 +218,12 @@ h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
         <div class="line" id="line">noch keine Punkte</div>
         <div class="bar" id="bar" role="img" aria-label="Punkte von 900"><span class="b1" id="b1" style="width:0%"></span><span class="b2" id="b2" style="width:0%"></span></div>
         <div class="ticks" id="ticks" aria-hidden="true"></div>
-        <div class="checks" id="checks"></div>
       </div>
     </div>
+    <div class="checks" id="checks"></div>
   </section>
+
+  <button class="mini" id="mini" type="button" hidden aria-label="Zum Ergebnis"><span class="ml" id="mmode">Prognose</span><b id="mnote">–</b><span class="mp" id="mpts"></span><span class="mu">↑ Ergebnis</span></button>
 
   <div id="form" style="display:contents"></div>
 
@@ -214,9 +243,7 @@ h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
       <li>Eine Woche vor dem Kolloquium gibst du eine schriftliche Doku zum Ablauf ab. Sie wird nicht bewertet.</li>
       <li>Erlaubt: Wandzeitung, OHP und PowerPoint. Nicht erlaubt: Prezi und Keynote.</li>
       <li>30 Minuten: 15 Minuten freier Vortrag, kurze Pause, dann Prüfungsgespräch.</li>
-    </ul>
-    <p class="hint">Stand: Infotag der Schule. Manche Quellen nennen beim LK-Minimum 120 statt 80, hier gilt 80. Verbindlich sind die OAVO und die Oberstufenleitung.</p>
-  </details>
+    </ul>  </details>
 </main>
 
 <script>
@@ -266,7 +293,7 @@ h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
     { k: 'zk', ph: 'Zusatzkurs', pick: ['dsp', 'dv', 'rewe'], x: 1, n: 2, bel: 2 },
     { k: 'sp', name: 'Sport', n: 0, bel: 4, cov: 'sp' },
     { k: 'rel', ph: 'Religion / Ethik', pick: ['rel', 'eth'], n: 0, bel: 4, cov: 'rel' },
-    { k: 'wilegk', name: 'Wile GK', n: 0, bel: 1 }
+    { k: 'wilegk', name: 'Wile GK', n: 0, bel: 1, only: [2] }
   ];
 
   function arr(a, n) { var o = []; for (var i = 0; i < n; i++) o.push(a && a[i] != null ? String(a[i]) : ''); return o; }
@@ -296,6 +323,9 @@ h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
   var S;
   try { S = norm(JSON.parse(localStorage.getItem(LS))); } catch (e) { S = defaults(); }
 
+  var resVisible = true, hasTotal = false;
+  function updMini() { var m = document.getElementById('mini'); if (m) m.hidden = resVisible || !hasTotal; }
+
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var $ = function (id) { return document.getElementById(id); };
   var fmt1 = function (n) { return n.toFixed(1).replace('.', ','); };
@@ -318,6 +348,9 @@ h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
   }
   function keyOf(v, i) { return C[v] ? v : 'pfx' + i; }
   function vals(k) { return S.g[k] || (S.g[k] = arr(null, 4)); }
+  /* only = Halbjahre, in denen es den Kurs gibt (z. B. Wile GK nur in Q3) */
+  function exists(r, j) { return !r.only || r.only.indexOf(j) >= 0; }
+  function cellVal(r, j) { return exists(r, j) ? N(vals(r.key)[j]) : null; }
   function pfReady() { return S.pf.every(isSet); }
 
   /* Zeilen von Block I aus der Fächerwahl ableiten */
@@ -332,7 +365,7 @@ h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
     });
     STD.forEach(function (d) {
       if (d.cov && kinds[d.cov]) return;
-      R.push({ grp: 'gk', key: d.k, n: d.n, bel: d.bel, std: d, label: d.pick ? (shortName(S.sel[d.k]) || d.ph) : d.name });
+      R.push({ grp: 'gk', key: d.k, n: d.n, bel: d.bel, only: d.only, std: d, label: d.pick ? (shortName(S.sel[d.k]) || d.ph) : d.name });
     });
     S.extra.forEach(function (x) { R.push({ grp: 'gk', key: 'x' + x.id, n: 0, bel: 0, extra: x, label: shortName(x.v) || 'Weiterer Kurs' }); });
     return R;
@@ -344,8 +377,7 @@ h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
     CUR.forEach(function (r, ri) {
       if (r.grp !== 'gk') return;
       sumN += r.n;
-      var p = vals(r.key);
-      var cells = [0, 1, 2, 3].map(function (j) { return { k: ri + '-' + j, v: N(p[j]), o: ord++ }; });
+      var cells = [0, 1, 2, 3].map(function (j) { return { k: ri + '-' + j, v: cellVal(r, j), o: ord++ }; });
       if (r.n >= 4) { cells.forEach(function (c) { req[c.k] = 1; }); return; }
       var filled = cells.filter(function (c) { return c.v != null; }).sort(function (a, b) { return b.v - a.v || a.o - b.o; });
       filled.slice(0, r.n).forEach(function (c) { req[c.k] = 1; });
@@ -377,7 +409,7 @@ h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
   function subjSel(s, i, v, list, ph, allowX) {
     var id = s + '-' + i, isX = String(v).indexOf('x:') === 0;
     var h = '<select class="fsel" id="' + id + '" data-t="sel" data-s="' + s + '" data-i="' + esc(i) + '" aria-label="' + esc(ph) + '"><option value="">' + esc(ph) + '</option>';
-    list.forEach(function (c) { h += '<option value="' + c + '"' + (v === c ? ' selected' : '') + '>' + esc(C[c].name) + '</option>'; });
+    list.forEach(function (c) { h += '<option value="' + c + '"' + (v === c ? ' selected' : '') + '>' + esc(C[c].short) + '</option>'; });
     if (allowX) h += '<option value="__x"' + (isX ? ' selected' : '') + '>Anderes Fach …</option>';
     h += '</select>';
     if (isX) h += '<input type="text" class="xin" id="xt-' + id + '" maxlength="40" autocomplete="off" placeholder="Fach eintippen" value="' + esc(v.slice(2)) + '" data-t="x" data-s="' + s + '" data-i="' + esc(i) + '" aria-label="Eigenes Fach">';
@@ -385,6 +417,8 @@ h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
   }
 
   function box(r, ri, j) {
+    /* Halbjahr ohne diesen Kurs: unsichtbarer Platzhalter, damit Q3 unter Q3 steht */
+    if (!exists(r, j)) return '<div class="b na" aria-hidden="true"><span class="pt"></span></div>';
     var p = vals(r.key);
     return '<div class="' + (r.grp === 'gk' ? 'b' : 'b req') + '" id="bx-' + ri + '-' + j + '"><input type="number" class="pt" id="in-' + r.key + '-' + j + '" min="0" max="15" step="1" inputmode="numeric" placeholder="Q' + (j + 1) + '" value="' + esc(p[j]) + '" data-t="g" data-k="' + r.key + '" data-j="' + j + '" aria-label="' + esc(r.label) + ' Q' + (j + 1) + '"' + (r.off ? ' disabled' : '') + '></div>';
   }
@@ -394,7 +428,9 @@ h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
     if (r.std && r.std.pick) lab = subjSel('std', r.std.k, S.sel[r.std.k] || '', r.std.pick, r.std.ph, !!r.std.x);
     else if (r.extra) lab = subjSel('extra', r.extra.id, r.extra.v, LIST, 'Fach wählen', true) + '<button class="rm" type="button" data-rm="' + r.extra.id + '" aria-label="Kurs entfernen">×</button>';
     else lab = '<span class="lab">' + esc(r.label) + '</span>';
-    var h = '<div class="r ' + r.grp + (r.off ? ' dis' : '') + '"><div class="lw"><div class="lt">' + lab + '</div><span class="cap" id="cap-' + ri + '">' + esc(r.cap || '') + '</span></div><div class="boxes">';
+    var h = '<div class="r ' + r.grp + (r.off ? ' dis' : '') + '"><div class="lw"><div class="lt">' + lab + '</div><span class="cap" id="cap-' + ri + '">' + esc(r.cap || '') + '</span></div>';
+    if (r.off) return h + '</div>';
+    h += '<div class="boxes">';
     for (var j = 0; j < 4; j++) h += box(r, ri, j);
     return h + '</div></div>';
   }
@@ -409,14 +445,14 @@ h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
     var h = '<section class="card"><div class="chead"><h2>Deine Prüfungsfächer</h2></div><div class="pfgrid">';
     for (var i = 0; i < 5; i++) {
       h += '<div class="pfs ' + (i < 2 ? 'lkc' : 'pfc') + '">';
-      h += i === 0 ? '<span class="t">' + PFL[0] + ' · ' + PFSUB[0] + '</span><span class="fix">Wirtschaftslehre <small>fest</small></span>'
-        : '<label class="t" for="pf-' + i + '">' + PFL[i] + ' · ' + PFSUB[i] + '</label>' + subjSel('pf', i, S.pf[i], LIST, 'Fach wählen', true);
+      h += i === 0 ? '<span class="t">' + PFL[0] + ' <small>' + PFSUB[0] + '</small></span><span class="fix">Wirtschaftslehre <small>fest</small></span>'
+        : '<label class="t" for="pf-' + i + '">' + PFL[i] + ' <small>' + PFSUB[i] + '</small></label>' + subjSel('pf', i, S.pf[i], LIST, 'Fach wählen', true);
       h += '</div>';
     }
     h += '</div><div class="checks" id="pfchecks"></div></section>';
 
     h += '<section class="card"><div class="chead"><h2>Block I · Kurse Q1–Q4</h2><span class="tot" id="tI">–</span></div>' +
-      '<div class="legend"><span><i class="l-lk"></i>LK</span><span><i class="l-pf"></i>Prüfungsfach 3–5</span><span><i class="l-gk"></i>Pflicht-Einbringung</span><span><i class="l-fr"></i>freier Platz</span><span><i class="l-off"></i>zählt nicht</span><span><i class="l-bel"></i>zählt nicht für die Note, aber für die Mindestregeln (belegpflichtig)</span></div>';
+      '<div class="legend"><span><i class="l-lk"></i>LK</span><span><i class="l-pf"></i>Prüfungsfach 3–5</span><span><i class="l-gk"></i>Pflicht-Einbringung</span><span><i class="l-fr"></i>freier Platz</span><span><i class="l-off"></i>zählt nicht</span><span><i class="l-bel"></i>belegpflichtig, zählt nur für Mindestregeln</span></div>';
     h += sh('--lk', 'Leistungskurse · zählen doppelt') + group('lk');
     h += sh('--abi', 'Prüfungsfächer 3–5') + group('pf');
     h += sh('--gk', 'Weitere Kurse' + (ready && sumN <= 12 ? ' · ' + (12 - sumN) + ' freie Plätze' : '') + ' <span class="chip" id="fcount"></span>') + group('gk');
@@ -429,7 +465,7 @@ h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
 
     h += '<section class="card"><div class="plan"><label for="target">Zielnote <input type="text" class="tin" id="target" inputmode="decimal" placeholder="2,0" value="' + esc(S.target) + '" data-t="top" data-f="target"></label></div>' +
       '<p class="goal" id="goal"></p><div class="subh">Endnote, wenn alle fehlenden Kurse und Prüfungen im Schnitt so viele Punkte bringen</div><div class="scen" id="scen"></div>' +
-      '<div class="plan"><label for="prog">Eigenes Szenario: Ø <input type="text" class="tin" id="prog" inputmode="decimal" placeholder="z. B. 11,5" value="' + esc(S.prog) + '" data-t="top" data-f="prog"></label><span class="hint" id="progres"></span></div>' +
+      '<div class="plan"><label for="prog">Eigenes Szenario: Ø <input type="text" class="tin" id="prog" inputmode="decimal" placeholder="11,5" value="' + esc(S.prog) + '" data-t="top" data-f="prog"></label><span class="hint" id="progres"></span></div>' +
       '<p class="hint">Prüfungsfächer zählen immer alle 4 Halbjahre. Bei Fächern mit weniger Pflicht-Halbjahren zählen automatisch die besten, die freien Plätze gehen an die besten übrigen Halbjahre. Fehlende Werte werden mit deinem Schnitt hochgerechnet (~). „Belegpflichtig“ heißt: Diese Halbjahre musst du belegen. Sie zählen bei „Kurse unter 5“ und „0 Punkte“ immer mit, auch wenn sie nicht in die Note eingebracht werden (gestrichelte Felder). Rot heißt verletzt.</p></section>';
     $('form').innerHTML = h;
   }
@@ -446,9 +482,10 @@ h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
     var pk = pick(), ready = pfReady();
     CUR.forEach(function (r, ri) {
       if (r.grp !== 'gk') return;
-      var p = vals(r.key), filled = 0;
+      var filled = 0;
       for (var j = 0; j < 4; j++) {
-        var k = ri + '-' + j, has = N(p[j]) != null;
+        if (!exists(r, j)) continue;
+        var k = ri + '-' + j, has = cellVal(r, j) != null;
         if (has) filled++;
         $('bx-' + k).className = 'b' + (pk.req[k] ? ' req' : (pk.fr[k] ? ' fr' : (has ? ' off' + (r.bel ? ' bel' : '') : '')));
       }
@@ -483,9 +520,9 @@ h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
     var lk = 0, rest = 0, w = 0, filled = 0, lkN = 0, gkN = 0, uLK = 0, uAll = 0, zeros = [];
     CUR.forEach(function (r, ri) {
       if (r.off) return;
-      var p = vals(r.key), zero = false;
+      var zero = false;
       for (var j = 0; j < 4; j++) {
-        var n = N(p[j]); if (n == null) continue;
+        var n = cellVal(r, j); if (n == null) continue;
         var inn = r.grp !== 'gk' || !!pk.req[ri + '-' + j] || !!pk.fr[ri + '-' + j];
         if (inn) {
           if (r.grp === 'lk') { lk += 2 * n; lkN++; w += 2; if (n < 5) uLK++; }
@@ -523,6 +560,11 @@ h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
     $('b1').style.width = (I == null ? 0 : I / 9) + '%';
     $('b2').style.width = (II == null ? 0 : II / 9) + '%';
     $('bar').setAttribute('aria-label', total == null ? 'Noch keine Punkte' : total + ' von 900 Punkten');
+    $('mmode').textContent = $('mode').textContent;
+    $('mnote').textContent = big.textContent;
+    $('mnote').className = big.className.indexOf('fail') >= 0 ? 'fail' : '';
+    $('mpts').textContent = total == null ? '' : total + ' / 900 P.';
+    hasTotal = total != null; updMini();
 
     /* Fächerwahl */
     var pr = pfRules(), pc = $('pfchecks'); pc.innerHTML = '';
@@ -675,6 +717,16 @@ h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
 
   /* ---------- Start ---------- */
   buildTicks(); build(); compute(); setStatus('local');
+
+  /* Mini-Leiste: nur zeigen, wenn die Ergebniskarte nicht sichtbar ist und es eine Note gibt */
+  $('mini').addEventListener('click', function () {
+    var top = document.querySelector('.top');
+    if (top && top.scrollIntoView) top.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  if ('IntersectionObserver' in window) {
+    var resIO = new IntersectionObserver(function (en) { resVisible = en[0].isIntersecting; updMini(); });
+    resIO.observe(document.querySelector('.result'));
+  }
 
   (function connect() {
     if (!window.claude || typeof window.claude.use !== 'function') return;
